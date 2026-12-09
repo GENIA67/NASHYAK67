@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101a35">
-<meta name="description" content="НАШЯК — власна вікторина у стилі телевізійного шоу">
+<meta name="description" content="СВОЯК — власна вікторина у стилі телевізійного шоу">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>НАШЯК — ігрова студія</title>
+<title>СВОЯК — ігрова студія</title>
 <style>
 :root{--bg:#0b1226;--panel:#142448;--panel2:#1c3566;--gold:#f4c44e;--text:#f7f8fc;--muted:#aebbd6;--good:#2eae79;--bad:#d85d65;--line:#304875}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b3261 0,#0b1226 55%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
@@ -17,11 +17,91 @@ button,input,textarea,select{font:inherit}button{border:0;border-radius:12px;pad
 main{max-width:1400px;margin:auto;padding:22px clamp(12px,3vw,34px) 60px}.screen{display:none}.screen.active{display:block}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}h1{font-size:clamp(24px,4vw,38px);margin:0 0 5px}h2{font-size:20px;margin:0 0 12px}.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,#172b52,#11203f);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 35px #0002}.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}.player{background:#1a315d;border:1px solid #385586;border-radius:15px;padding:13px;position:relative}.player .name{font-weight:800;overflow-wrap:anywhere}.score{font-size:27px;font-weight:950;color:var(--gold);margin:4px 0}.player-actions{display:flex;gap:6px;flex-wrap:wrap}.board{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(125px,1fr));gap:9px;overflow-x:auto;padding-bottom:5px}.category{background:#203c70;border:1px solid #42649e;border-radius:12px;padding:12px 8px;text-align:center;font-weight:900;min-height:58px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}.tile{background:linear-gradient(145deg,#31558e,#1e3c72);color:var(--gold);font-size:clamp(18px,2vw,25px);font-weight:1000;min-height:72px;border:1px solid #5476ad}.tile.used{background:#182847;color:#7183a4;border-color:#293c5f}.board-col{display:grid;gap:9px;min-width:125px}.board-wrap{overflow-x:auto}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 12px;flex-wrap:wrap}
 .field{display:grid;gap:6px;margin:10px 0}.field label{font-size:13px;color:var(--muted);font-weight:700}.field input,.field textarea,.field select{width:100%;border:1px solid #40577f;background:#0d1932;color:white;border-radius:10px;padding:11px}.field textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.editor-cat{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#10203d}.qrow{display:grid;grid-template-columns:90px 1fr auto;gap:8px;align-items:center;margin:8px 0}.qrow input{min-width:0}.modal{position:fixed;inset:0;background:#030817df;display:none;align-items:center;justify-content:center;padding:14px;z-index:20}.modal.open{display:flex}.dialog{width:min(760px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#1a315c,#0f1d39);border:1px solid #5573a6;border-radius:20px;padding:clamp(16px,4vw,28px);box-shadow:0 25px 80px #0009}.question-points{color:var(--gold);font-weight:900}.question-text{font-size:clamp(22px,4vw,36px);font-weight:850;line-height:1.2;margin:20px 0}.answer{background:#0b1933;border:1px solid #3b5685;border-radius:12px;padding:14px;margin:14px 0;display:none}.answer.show{display:block}.media{max-width:100%;max-height:260px;border-radius:12px;margin:8px 0}.buzzers{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}.buzz{min-height:65px;font-size:16px;background:#e8b93e}.buzz.locked{background:#354766;color:#aab8d2}.status{padding:10px 12px;border-radius:10px;background:#0b1933;color:#cbd8f0;margin:12px 0}.hidden{display:none!important}.footer-note{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.5}.pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#253d69;color:#dce7ff;font-size:12px}
 @media(max-width:650px){header{align-items:flex-start;flex-direction:column}.board{grid-template-columns:repeat(var(--cols,5),145px)}.qrow{grid-template-columns:70px 1fr}.qrow button{grid-column:2}.players{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* СВОЯК — TV quiz visual skin v1: colors, typography, backgrounds only */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap");
+:root{--bg:#080d25;--panel:#141b43;--panel2:#24265c;--gold:#b98aff;--text:#fff;--muted:#bdc4e6;--good:#37c6ac;--bad:#f05a82;--line:#51448e}body{font-family:"Manrope",system-ui,sans-serif;background:radial-gradient(ellipse at 90% 12%,#342177 0%,transparent 38%),radial-gradient(ellipse at 4% 88%,#172f83 0%,transparent 42%),#080d25}header{background:#090e2bdc;border-bottom-color:#775cbd55;box-shadow:0 4px 28px #4b36a020}.brand{font-family:"Unbounded",sans-serif;font-weight:800;color:#fff;text-shadow:0 0 18px #8755ff44}.brand span{color:#d3a5ff}h1,h2{font-family:"Unbounded",sans-serif;font-weight:700}button{background:linear-gradient(135deg,#9a5cf1,#6341dc);color:#fff;box-shadow:0 0 15px #8257ee28}button:hover{box-shadow:0 0 22px #a264f166}.secondary,.tab{background:#24244f;color:#f1efff}.tab.active{background:linear-gradient(135deg,#995df4,#6643df);color:#fff}.danger{background:#a92f61}.good{background:#188c85;color:#fff}.panel,.dialog{background:linear-gradient(145deg,#1b1c49,#101638);border-color:#6254a5;box-shadow:0 12px 38px #06051c88,0 0 20px #6f48d31a}.player,.editor-cat,.answer,.status{background:#171d48;border-color:#514887}.score,.question-points{color:#d7aaff}.category{background:linear-gradient(140deg,#27235b,#1b2255);border-color:#6b57b7}.tile{background:linear-gradient(145deg,#3b328c,#252969);color:#fff;border-color:#8264d6;box-shadow:inset 0 0 22px #895cf421}.tile.used{background:#161a38;color:#797fa9;border-color:#34365d;box-shadow:none}.field input,.field textarea,.field select{background:#0d1433;border-color:#5a4b8e;color:#fff}.modal{background:#05071de8}.buzz{background:linear-gradient(135deg,#9b62ef,#6744e2);color:#fff}.buzz.locked{background:#323654;color:#b5b9d1}.pill{background:#30265f;color:#e4d8ff}
+/* Reference artwork refinement: no DOM or layout changes */
+body{isolation:isolate}body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:88vw;height:35vh;border-radius:48% 52% 0 0 / 90% 100% 0 0;filter:drop-shadow(0 0 26px #7748f355)}body::before{left:-24vw;bottom:-13vh;transform:rotate(13deg);background:linear-gradient(125deg,#193c9e 3%,#6533cb 54%,#a347ed 85%,transparent 100%);opacity:.68}body::after{right:-30vw;bottom:-16vh;transform:rotate(-16deg);background:linear-gradient(110deg,transparent,#173db4 35%,#7940d8 76%,#a948ec);opacity:.68}
+body{background:radial-gradient(ellipse at 87% 14%,#271965 0%,transparent 38%),radial-gradient(ellipse at 8% 85%,#182c76 0%,transparent 48%),#080c25}.brand{font-style:italic;letter-spacing:-.055em;transform:skew(-5deg);text-shadow:0 3px 0 #37266b,0 0 20px #a85bff44}.brand span{color:#fff}header{background:linear-gradient(110deg,#0c1235eb,#101137e8);border-bottom-color:#8572ca77}.panel{background:linear-gradient(155deg,#191e4cfa,#121838f7);border:1px solid #64579d;border-radius:18px;box-shadow:0 15px 35px #04081c80,0 0 22px #704bce19}.player{background:linear-gradient(160deg,#202353,#13193b);border-color:#554a9a;box-shadow:inset 0 0 20px #6944c412}.category{background:linear-gradient(145deg,#262354,#181d46)}.tile{background:linear-gradient(155deg,#4631a0,#262b78);border-color:#7763d2;color:#fff;text-shadow:0 0 12px #aa88ff44}.tile:not(:disabled):hover{box-shadow:0 0 18px #865cf266}.score{color:#fff;text-shadow:0 0 15px #a877ff66}.dialog{background:linear-gradient(155deg,#212152,#121735);border-color:#7564b8}.question-text{color:#fff;text-shadow:0 0 18px #8d65d033}button:not(.danger):not(.good):not(.secondary):not(.tab):not(.tile):not(.buzz){background:linear-gradient(135deg,#a96bfb,#6846dd);color:#fff}.status,.answer{background:#141b41}.pill{background:#252154;border:1px solid #57489a}
+
+/* TV SHOW V2 — new host control-room composition */
+@media(min-width:1050px){
+body{padding-left:214px}
+header{position:fixed;inset:0 auto 0 0;width:214px;z-index:9;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:30px;padding:28px 15px;background:linear-gradient(180deg,#0b1030,#11113a 75%,#0b1030);border-right:1px solid #6755a477;border-bottom:0}
+header .brand{font-size:25px}
+header .tag{font-size:10px}
+header nav.tabs{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+header nav.tabs .tab{text-align:left;padding:15px 17px;border-radius:15px;background:transparent;color:#d0caee;font-size:14px;box-shadow:none}
+header nav.tabs .tab.active{background:linear-gradient(105deg,#4b348b,#20244f);color:#fff;border-left:3px solid #ac7aff;box-shadow:0 0 18px #7850dd33}
+main{max-width:1700px;padding:24px 25px 65px}
+#play.active{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+#play .topline,#play #playRounds,#play #board,#play .footer-note{grid-column:1}
+#play #scoreboard{grid-column:2;grid-row:1 / span 4;display:flex;flex-direction:column;gap:12px;position:sticky;top:20px}
+#play #scoreboard .player{min-width:0}
+#play .topline{margin-bottom:0}
+#play #board{min-width:0}
+main>.panel:first-child{border-color:#7663c1;background:linear-gradient(135deg,#1b1d4e,#121739);box-shadow:0 0 26px #8256ed26}
+}
+@media(max-width:1049px){header nav.tabs{gap:6px}header nav.tabs .tab{border-radius:14px}}
+header .brand{font-family:"Unbounded",sans-serif;font-style:italic;letter-spacing:-.07em}
+#play h1{font-size:clamp(24px,3vw,36px)}
+#play .topline{background:linear-gradient(145deg,#1b1e4b,#141838);border:1px solid #5a4d95;border-radius:20px;padding:19px}
+#playRounds{background:#121737;border:1px solid #514585;border-radius:15px;padding:10px}
+#scoreboard .player{border:1px solid #6656ac;border-radius:18px;background:linear-gradient(155deg,#1d2052,#111735);box-shadow:0 0 14px #7d55d322}
+#scoreboard .score{font-family:"Unbounded",sans-serif;font-size:25px}
+#board .category{background:#191b46;border-radius:14px;font-family:"Manrope",sans-serif}
+#board .tile{background:linear-gradient(145deg,#5138b0,#242d81);border-radius:14px}
+#questionModal .dialog{border:1px solid #8e72df;box-shadow:0 0 45px #7b50ed35,0 25px 90px #000a}
+#questionModal .question-text{font-family:"Unbounded",sans-serif;font-weight:700;line-height:1.35}
+#questionModal #revealAnswer,#questionModal #markCorrect{background:linear-gradient(120deg,#a86af7,#6d47df);color:#fff;box-shadow:0 0 20px #9862ed55}
+#questionModal #markWrong{background:#ac315e;color:#fff}
+#questionModal #skipQuestion{background:#292951;color:#fff}
+#onlineModalBuzz{border-color:#a777ff!important;color:#fff!important;background:#25215a!important;box-shadow:0 0 24px #9e67ee55}
+
+/* Reference typography pass */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Russo+One&display=swap");
+body,button,input,textarea,select,.muted,.tag,.field label{font-family:"Oswald","Arial Narrow",sans-serif}body{font-size:17px}button{font-weight:600;letter-spacing:.015em}h1,h2,#questionModal .question-text,#scoreboard .score,#play .topline h1{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.015em}.brand{font-family:"Russo One",Impact,sans-serif!important;font-style:italic!important;font-weight:900!important;letter-spacing:-.07em!important;transform:skew(-7deg);text-transform:uppercase;color:#fff!important;filter:drop-shadow(2px 3px 0 #060718)}.brand span{color:#fff!important}.brand::after{content:"";display:block;width:76%;height:3px;margin:0 auto;background:linear-gradient(90deg,transparent,#b965ff,#5b5af5,transparent);transform:skew(-26deg);box-shadow:0 0 9px #9b55ff77}header nav.tabs .tab{font-family:"Oswald",sans-serif;font-size:17px;letter-spacing:.025em}#board .category,#board .tile{font-family:"Oswald",sans-serif;font-weight:700}#questionModal #revealAnswer{box-shadow:0 0 23px #b56dff99}#play .topline{box-shadow:inset 0 0 30px #7851d519}
+
+/* СВОЯК — reference-matched flat heavy logo */
+.brand{font-family:"Russo One","Arial Black",Impact,sans-serif!important;font-style:normal!important;font-weight:900!important;font-stretch:normal!important;letter-spacing:-.065em!important;transform:none!important;text-transform:uppercase!important;color:#fff!important;text-shadow:0 2px 0 #070817,0 0 12px #ffffff18!important;filter:none!important}.brand::after{content:none!important;display:none!important}.brand span,.brand b{color:#fff!important}header .brand{font-style:normal!important;transform:none!important}header .brand::after{content:none!important;display:none!important}
+
+/* AA Duke Fill: user-provided licensed font */
+@font-face{font-family:"AA Duke Fill";src:url("./fonts/AA-Duke-UA%20(1).woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+body,button,input,textarea,select,h1,h2,h3,.tag,.hint,.status,.label,.name,.score,.scorecard,.player,.category,.tile,#qtext,#category,#answer,#notice,.quiz-table th,.quiz-table td,.choice,.tab,.pill,.field label{font-family:"AA Duke Fill","Oswald","Arial Narrow",sans-serif!important}
+.brand,header .brand{font-family:"Russo One","Arial Black",Impact,sans-serif!important}
+
+/* СВОЯК — supplied wordmark and show-like purple interface */
+.brand{display:flex!important;align-items:center!important;gap:14px!important;transform:none!important;filter:none!important;text-shadow:none!important;letter-spacing:normal!important}
+.brand img{display:block;width:clamp(100px,11vw,190px);height:auto;aspect-ratio:1827/320;object-fit:contain;flex-shrink:0}
+.brand::after{display:none!important;content:none!important}
+.brand #round{font-family:"AA Duke Fill",sans-serif!important;font-size:clamp(13px,1.4vw,22px);letter-spacing:.01em;color:#d8c7ff!important}
+.login-brand img{display:block;width:min(85%,320px);height:auto;margin:0 auto 14px}
+body{background-color:#120a32!important;background-image:radial-gradient(ellipse at 10% 0%,#5b179c60,transparent 48%),radial-gradient(ellipse at 95% 70%,#5923ae55,transparent 55%),linear-gradient(135deg,#120824,#211052 60%,#110a30)!important}
+button,.tile,.tabs button{transition:background-color .16s ease,box-shadow .16s ease,transform .16s ease}
+button:focus-visible{outline:2px solid #d3a6ff;outline-offset:3px}
+@media(max-width:700px){.brand img{width:clamp(105px,32vw,175px)}.brand{gap:8px!important}}
+
+/* Legibility pass: AA Duke's narrow glyphs need substantially larger type. */
+body{font-size:clamp(24px,1.7vw,30px)!important;line-height:1.32}
+.tag,header .tag,.footer-note,.muted,.pill,.field label{font-size:clamp(19px,1.25vw,24px)!important;line-height:1.3}
+header nav.tabs .tab,.tabs .tab,.small,.tab{font-size:clamp(21px,1.45vw,28px)!important;line-height:1.25}
+button,select,input,textarea{font-size:clamp(22px,1.55vw,30px)!important;line-height:1.25}
+button.small,.small{padding:10px 13px!important}
+h1,#play h1{font-size:clamp(38px,3.5vw,60px)!important;line-height:1.12}
+h2{font-size:clamp(31px,2.2vw,42px)!important;line-height:1.12}
+.player .name,.name{font-size:clamp(23px,1.6vw,32px)!important;line-height:1.2}
+.score,#scoreboard .score{font-size:clamp(40px,2.7vw,55px)!important;line-height:1.1}
+.board button,.board .cell,.board .category,.board .value,.tile,.quiz-table th,.quiz-table td{font-size:clamp(26px,2.05vw,40px)!important;line-height:1.2}
+.question-text{font-size:clamp(38px,3.3vw,62px)!important;line-height:1.15}
+.panel,.player{min-width:0}
+@media(max-width:700px){body{font-size:22px!important}button,select,input,textarea{font-size:22px!important}h1,#play h1{font-size:36px!important}h2{font-size:30px!important}.tag,header .tag,.footer-note,.muted,.pill,.field label{font-size:19px!important}.board button,.board .cell,.board .category,.board .value,.tile{font-size:25px!important}}
+
 </style>
 </head>
 <body>
 <header>
- <div><div class="brand">НАШ<span>ЯК</span></div><div class="tag">ІГРОВА СТУДІЯ · ВІКТОРИНА</div></div>
+ <div><div class="brand"><img src="./assets/svoyak-logo.svg" alt="СВОЯК"></div><div class="tag">ІГРОВА СТУДІЯ · ВІКТОРИНА</div></div>
  <nav class="tabs">
   <button class="tab active" data-screen="play">Гра</button>
   <button class="tab" data-screen="edit">Редактор</button>
@@ -45,7 +125,7 @@ main{max-width:1400px;margin:auto;padding:22px clamp(12px,3vw,34px) 60px}.screen
   <div id="editRounds" class="tabs" style="margin-bottom:14px"></div>
   <div class="formgrid"><div class="field"><label>Назва раунду</label><input id="roundName" placeholder="Наприклад, Раунд 1"></div><div class="field" style="align-content:end"><button id="deleteRound" class="danger small">Видалити цей раунд</button></div></div>
   <div class="formgrid">
-   <div class="field"><label>Назва гри</label><input id="gameTitle" value="НАШЯК"></div>
+   <div class="field"><label>Назва гри</label><input id="gameTitle" value="СВОЯК"></div>
    <div class="field"><label>Бали за запитання в цьому раунді (через кому)</label><input id="values" value="100, 200, 300, 400, 500"></div>
   </div>
   <div id="editor"></div>
@@ -65,7 +145,7 @@ main{max-width:1400px;margin:auto;padding:22px clamp(12px,3vw,34px) 60px}.screen
  <div class="topline"><div><span class="pill" id="qCategory"></span><div class="question-points" id="qPoints"></div></div><button class="secondary small" id="closeQuestion">Закрити ✕</button></div>
  <div class="question-text" id="qText"></div><div id="qMedia"></div>
  <div id="hostAnswerPreview" style="background:#122c38;border:1px solid #399b81;border-radius:12px;padding:12px 16px;margin:14px 0"><b style="color:#8ce9c2">🔒 Правильна відповідь · лише для ведучої</b><div id="hostAnswerContent" style="margin-top:8px;font-size:19px;font-weight:700"></div></div>
- <div class="answer" id="qAnswer"></div>
+ <div class="answer" id="qAnswer"></div><div id="secretControls" style="display:none;margin:14px 0;padding:16px;border:1px solid #a777ff;border-radius:12px;background:#1b2049"><b>ПИТАННЯ З СЕКРЕТОМ</b><p>Віддайте це питання іншому гравцю.</p><div id="secretPick"></div><button id="secretOpen" disabled>Відкрити питання</button><div id="secretGrade" style="display:none;margin-top:14px"><button class="good" id="secretCorrect">Правильно · +бали</button> <button class="danger" id="secretWrong">Неправильно · −бали</button> <button class="secondary" id="secretNoAnswer">Не відповів · −бали</button></div><div class="status" id="secretStatus"></div></div><div id="modifierControls" style="display:none;margin:14px 0"><button id="revealModifier" disabled>Відкрити текст модифікатора</button><div id="modifierHostHint" class="status">Очікуємо першого натискання гравця.</div></div>
  <div class="tabs" id="answerControls"><button id="revealAnswer">Показати відповідь</button><button class="secondary" id="resetBuzz">Скинути кнопку</button></div>
  <div class="status" id="buzzStatus">Хто перший натисне кнопку — той відповідає!</div>
  <div class="status" id="hostInstructions">Панель ведучої: обери гравця, який натиснув першим. Після неправильної відповіді обери наступного.</div><div class="buzzers" id="buzzers"></div>
@@ -73,13 +153,7 @@ main{max-width:1400px;margin:auto;padding:22px clamp(12px,3vw,34px) 60px}.screen
 </div></div>
 <script>
 const $=s=>document.querySelector(s);
-const defaultGame={title:"НАШЯК",values:[100,200,300,400,500],players:[{name:"Гравець 1",score:0},{name:"Гравець 2",score:0},{name:"Гравець 3",score:0}],categories:[
-{name:"КІНО",questions:[["Який фільм отримав «Оскар» за найкращий фільм у 1994 році?","«Список Шиндлера»",""],["Як звати чарівника зі шрамом на лобі?","Гаррі Поттер",""],["У якому місті живе Бетмен?","Ґотем",""],["Хто режисер фільму «Титанік»?","Джеймс Кемерон",""],["Як називається школа магії у Гаррі Поттері?","Гоґвортс",""]]},
-{name:"МУЗИКА",questions:[["Скільки струн має стандартна гітара?","Шість",""],["Який інструмент має клавіші та педалі?","Фортепіано",""],["З якої країни гурт ABBA?","Швеція",""],["Як називається людина, що керує оркестром?","Диригент",""],["Який музичний знак підвищує ноту?","Дієз",""]]},
-{name:"ІСТОРІЯ",questions:[["У якому році проголосили незалежність України?","1991",""],["Яке місто було столицею Русі?","Київ",""],["Хто написав «Кобзар»?","Тарас Шевченко",""],["Як називали воїнів Запорозької Січі?","Козаки",""],["Яка цивілізація збудувала піраміди в Гізі?","Стародавні єгиптяни",""]]},
-{name:"МЕМИ",questions:[["Як називають коротке вірусне жартівливе зображення чи відео?","Мем",""],["Який звук часто пишуть для позначення сміху в чаті?","Ахаха / LOL",""],["Що зазвичай означає емодзі 💀 у мемах?","Сильний сміх або шок (залежить від контексту)",""],["Як називається жарт, зрозумілий лише своїм?","Внутрішній жарт",""],["Що таке POV у підписах до відео?","Point of view — точка зору",""]]},
-{name:"СПОРТ",questions:[["Скільки гравців однієї команди на полі у футболі?","11",""],["Скільки кілець на олімпійському символі?","П'ять",""],["У якому спорті використовують ракетку та волан?","Бадмінтон",""],["Яка довжина марафону приблизно?","42,195 км",""],["У якому спорті є шайба?","Хокей",""]]}
-],used:{},final:{category:"",question:"",answer:""}};
+const defaultGame={title:"СВОЯК",values:[100,200,300,400,500],players:[{name:"НЕРОБОЧИЙ",score:0},{name:"Гравець 1",score:0},{name:"Гравець 2",score:0},{name:"Гравець 3",score:0}],categories:Array.from({length:5},(_,i)=>({name:"ТЕМА "+(i+1),questions:Array.from({length:5},()=>["","","","",false])})),used:{},final:{category:"",question:"",answer:""}};
 let game=load(), current=null, buzzed=null, finalStarted=false, finalWagers={}, wrongPlayers=new Set(), answerShown=false;
 function makeRound(name,values=[100,200,300,400,500]){return {name,values:[...values],categories:[{name:"НОВА ТЕМА",questions:values.map(()=>["","",""])}],used:{}}}
 function normalizeGame(data){
@@ -101,9 +175,9 @@ function normalizeGame(data){
  data.values=r.values;data.categories=r.categories;data.used=r.used;
  return data;
 }
-function load(){try{return normalizeGame(JSON.parse(localStorage.getItem("nashyак-preview-game"))||structuredClone(defaultGame))}catch(e){return normalizeGame(JSON.parse(JSON.stringify(defaultGame)))}}
+function load(){try{return normalizeGame(JSON.parse(localStorage.getItem("nashyak-live-v2-game"))||structuredClone(defaultGame))}catch(e){return normalizeGame(JSON.parse(JSON.stringify(defaultGame)))}}
 function syncRound(){const r=game.rounds[game.activeRound];r.values=game.values;r.categories=game.categories;r.used=game.used}
-function persist(){syncRound();localStorage.setItem("nashyак-preview-game",JSON.stringify(game))}
+function persist(){syncRound();localStorage.setItem("nashyak-live-v2-game",JSON.stringify(game))}
 function switchRound(index){if(index<0||index>=game.rounds.length)return;saveRoundSettings();syncRound();game.activeRound=index;const r=game.rounds[index];game.values=r.values;game.categories=r.categories;game.used=r.used;current=null;$("#questionModal").classList.remove("open");persist();renderAll();publishAudience("board")}
 function saveRoundSettings(){const el=$("#values");if(!el)return;const vals=parsePoints(el.value);if(vals){game.values=vals;game.rounds[game.activeRound].values=vals}const name=$("#roundName")?.value.trim();if(name)game.rounds[game.activeRound].name=name}
 function renderRounds(){
@@ -117,12 +191,12 @@ function renderRounds(){
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function pointsFor(c){return game.values}
 function parsePoints(value){const parts=value.split(",").map(x=>x.trim());if(!parts.length||parts.some(x=>!/^\d+$/.test(x)||Number(x)<=0||!Number.isSafeInteger(Number(x))))return null;return parts.map(Number)}
-const SCREEN_KEY="nashyak-preview-audience-v1";
+const SCREEN_KEY="nashyak-live-v2-audience-v1";
 function audienceState(stage="board"){
  const r=game.rounds[game.activeRound];
  return {stage,title:game.title,round:r.name,players:game.players.map(p=>({name:p.name,score:p.score})),
   categories:game.categories.map((c,ci)=>({name:c.name,tiles:game.values.map((v,qi)=>({value:v,used:!!game.used[ci+"-"+qi]}))})),
-  question:current?{instanceId:current.instanceId,category:game.categories[current.ci].name,points:current.value,text:game.categories[current.ci].questions[current.qi]?.[0]||"",answer:game.categories[current.ci].questions[current.qi]?.[1]||"",answerImage:game.categories[current.ci].questions[current.qi]?.[3]||"",modifier:!!game.categories[current.ci].questions[current.qi]?.[4],media:game.categories[current.ci].questions[current.qi]?.[2]||"",shown:answerShown}:null,
+  question:current?{instanceId:current.instanceId,category:game.categories[current.ci].name,points:current.value,text:game.categories[current.ci].questions[current.qi]?.[0]||"",answer:game.categories[current.ci].questions[current.qi]?.[1]||"",answerImage:game.categories[current.ci].questions[current.qi]?.[3]||"",modifier:game.categories[current.ci].questions[current.qi]?.[4]===true,secret:game.categories[current.ci].questions[current.qi]?.[4]==="secret",secretOpened:!!current.secretOpened,secretRecipient:current.secretRecipient===null?null:game.players[current.secretRecipient]?.name,modifierRevealed:answerShown,media:game.categories[current.ci].questions[current.qi]?.[2]||"",shown:answerShown}:null,
   responding:buzzed===null?null:game.players[buzzed]?.name||null};
 }
 function publishAudience(stage){if(document.querySelector("#final.screen.active")&&game.final.stage!=="setup"){publishFinal();return}try{localStorage.setItem(SCREEN_KEY,JSON.stringify(audienceState(stage)))}catch(e){alert("Фото завелике для передачі на екран гравців. Спробуй менше зображення (до 200 КБ).")}}
@@ -133,17 +207,18 @@ function openQuestion(key){
  const [ci,qi]=key.split("-").map(Number),c=game.categories[ci],q=c?.questions[qi];if(!q)return;
  current={key,ci,qi,value:game.values[qi]||100,instanceId:Date.now()+"-"+Math.random().toString(36).slice(2)};buzzed=null;wrongPlayers=new Set();answerShown=false;
  $("#qCategory").textContent=c.name;$("#qPoints").textContent=current.value+" балів";
- const modifier=!!q[4];
- $("#answerControls").style.display=modifier?"none":"flex";
- $("#hostInstructions").style.display=modifier?"none":"block";
- $("#buzzers").style.display=modifier?"none":"flex";
- $("#scoreControls").style.display=modifier?"none":"flex";
+ const modifier=q[4]===true,secret=q[4]==="secret";current.secretRecipient=null;current.secretOpened=false;current.secretGraded=false;$("#secretControls").style.display=secret?"block":"none";$("#secretGrade").style.display="none";$("#secretOpen").disabled=true;$("#secretStatus").textContent="Оберіть гравця, якому передали питання.";$("#secretPick").innerHTML=secret?game.players.map((p,i)=>i===0?"":`<button class="secondary small" data-secret-player="${i}" style="margin:4px">${esc(p.name)}</button>`).join(""):"";$("#secretPick").querySelectorAll("[data-secret-player]").forEach(b=>b.onclick=()=>{if(current.secretOpened)return;current.secretRecipient=Number(b.dataset.secretPlayer);$("#secretOpen").disabled=false;$("#secretStatus").textContent="Отримувач: "+game.players[current.secretRecipient].name;$("#secretPick").querySelectorAll("button").forEach(x=>x.style.borderColor=x===b?"#f4c44e":"");publishAudience("question")});
+ $("#modifierControls").style.display=modifier?"block":"none";$("#revealModifier").disabled=true;$("#modifierHostHint").textContent="Очікуємо першого натискання гравця.";$("#qCategory").textContent=secret?"ПИТАННЯ З СЕКРЕТОМ":modifier?"МОДИФІКАТОР":c.name;
+ $("#answerControls").style.display=modifier||secret?"none":"flex";
+ $("#hostInstructions").style.display=modifier||secret?"none":"block";
+ $("#buzzers").style.display=secret?"none":"flex";
+ $("#scoreControls").style.display=modifier||secret?"none":"flex";
  $("#hostAnswerPreview").style.display=modifier?"none":"block";$("#hostAnswerContent").innerHTML=(q[1]?`<div>${esc(q[1])}</div>`:`<div style="color:#aebbd6">Відповідь не заповнено в редакторі.</div>`)+(q[3]?`<img src="${q[3]}" alt="Зображення правильної відповіді для ведучої" style="display:block;max-width:100%;max-height:30vh;object-fit:contain;border-radius:10px;margin-top:10px">`:"");
- $("#qText").textContent=q[0];$("#qAnswer").innerHTML=(q[1]?`<div>${esc(q[1])}</div>`:"")+(q[3]?`<img src="${q[3]}" alt="Фото правильної відповіді" style="max-width:100%;max-height:40vh;object-fit:contain;border-radius:12px;margin-top:12px">`:"");
+ $("#qText").textContent=secret?"ПИТАННЯ З СЕКРЕТОМ · віддайте це питання іншому гравцю":modifier?"МОДИФІКАТОР":q[0];$("#modifierHostHint").textContent=modifier?"Дія (лише для ведучої): "+q[0]:"";$("#qAnswer").innerHTML=(q[1]?`<div>${esc(q[1])}</div>`:"")+(q[3]?`<img src="${q[3]}" alt="Фото правильної відповіді" style="max-width:100%;max-height:40vh;object-fit:contain;border-radius:12px;margin-top:12px">`:"");
  $("#qAnswer").classList.remove("show");$("#revealAnswer").textContent="Показати відповідь";
- $("#qMedia").innerHTML=!modifier&&q[2]?mediaHTML(q[2]):"";
- $("#buzzStatus").textContent=modifier?"Модифікатор: гравець, який обрав клітинку, отримує зазначений ефект. Зміни рахунок вручну на панелі гравців і закрий клітинку.":"Очікуємо, хто натисне кнопку.";
- $("#questionModal").classList.add("open");if(!modifier)renderBuzzers();publishAudience("question");
+ $("#qMedia").innerHTML=!modifier&&!secret&&q[2]?mediaHTML(q[2]):"";
+ $("#buzzStatus").textContent=secret?"Оберіть отримувача, щоб відкрити питання.":modifier?"Модифікатор: перший натиск кнопки визначить отримувача.":"Очікуємо, хто натисне кнопку.";
+ $("#questionModal").classList.add("open");renderBuzzers();publishAudience("question");
 }
 function mediaHTML(url){if(/^data:image\/(png|jpeg|webp|gif);base64,/i.test(url))return `<img class="media" src="${url}" alt="Ілюстрація до питання">`;if(/\.(mp4|webm)(\?|$)/i.test(url))return `<video class="media" controls src="${esc(url)}"></video>`;if(/\.(mp3|wav|ogg)(\?|$)/i.test(url))return `<audio controls src="${esc(url)}"></audio>`;if(/\.(png|jpe?g|gif|webp)(\?|$)/i.test(url))return `<img class="media" src="${esc(url)}" alt="Ілюстрація до питання">`;return `<p><a style="color:#f4c44e" target="_blank" rel="noopener" href="${esc(url)}">Відкрити матеріал до питання ↗</a></p>`}
 function renderBuzzers(){
@@ -152,12 +227,14 @@ function renderBuzzers(){
  el.querySelectorAll("[data-buzz]").forEach(b=>b.onclick=()=>{
   if(buzzed!==null||answerShown)return;
   buzzed=+b.dataset.buzz;
-  $("#buzzStatus").textContent="Відповідає: "+game.players[buzzed].name;
+  $("#buzzStatus").textContent="ПЕРШИМ НАТИСНУВ: "+game.players[buzzed].name;if(game.categories[current.ci]?.questions[current.qi]?.[4]){$("#revealModifier").disabled=false;$("#modifierHostHint").textContent="Отримувач: "+game.players[buzzed].name+" · Дія: "+game.categories[current.ci].questions[current.qi][0];}
   renderBuzzers();publishAudience("question");
  });
  $("#markCorrect").disabled=buzzed===null||answerShown;
  $("#markWrong").disabled=buzzed===null||answerShown;
 }
+$("#revealModifier").onclick=()=>{if(!current||buzzed===null||!game.categories[current.ci]?.questions[current.qi]?.[4])return;answerShown=true;$("#revealModifier").disabled=true;$("#buzzStatus").textContent="Модифікатор отримує: "+game.players[buzzed].name+". Застосуй дію вручну та закрий клітинку.";renderBuzzers();publishAudience("question");};
+$("#secretOpen").onclick=()=>{if(!current||current.secretRecipient===null||current.secretOpened)return;const q=game.categories[current.ci].questions[current.qi];if(q[4]!=="secret")return;current.secretOpened=true;$("#qText").textContent=q[0];$("#qMedia").innerHTML=q[2]?mediaHTML(q[2]):"";$("#secretPick").style.display="none";$("#secretOpen").disabled=true;$("#secretGrade").style.display="block";$("#secretStatus").textContent="Відповідає лише: "+game.players[current.secretRecipient].name;publishAudience("question")};function gradeSecret(correct){if(!current||!current.secretOpened||current.secretGraded||current.secretRecipient===null)return;current.secretGraded=true;changeScore(current.secretRecipient,correct?current.value:-current.value);answerShown=true;$("#qAnswer").classList.add("show");$("#secretGrade").style.display="none";$("#secretStatus").textContent=(correct?"Правильно: +":"Неправильно / без відповіді: −")+current.value+" балів. Відповідь відкрито.";publishAudience("question")}$("#secretCorrect").onclick=()=>gradeSecret(true);$("#secretWrong").onclick=()=>gradeSecret(false);$("#secretNoAnswer").onclick=()=>gradeSecret(false);
 function finishQuestion(correct){
  if(!current||buzzed===null||answerShown)return;
  const i=buzzed;
@@ -169,12 +246,12 @@ function finishQuestion(correct){
 }
 function completeQuestion(){
  if(!current)return;
- if(buzzed!==null&&!answerShown&&!confirm("Гравець уже натиснув кнопку, але відповідь не оцінено. Завершити запитання без зміни балів?"))return;
+ if(game.categories[current.ci]?.questions[current.qi]?.[4]==="secret"&&!current.secretGraded){alert("Спочатку оберіть отримувача, відкрийте питання та оцініть відповідь.");return}if(buzzed!==null&&!answerShown&&!game.categories[current.ci]?.questions[current.qi]?.[4]&&!confirm("Гравець уже натиснув кнопку, але відповідь не оцінено. Завершити запитання без зміни балів?"))return;
  game.used[current.key]=true;persist();current=null;buzzed=null;answerShown=false;
- $("#questionModal").classList.remove("open");renderBoard();publishAudience("board");
+ $("#questionModal").classList.remove("open");$("#secretPick").style.display="block";renderBoard();publishAudience("board");
 }
 
-function renderEditor(){const el=$("#editor");el.innerHTML=game.categories.map((c,ci)=>`<div class="editor-cat"><div class="formgrid"><div class="field"><label>Категорія ${ci+1}</label><input data-cat="${ci}" value="${esc(c.name)}"></div><div class="field" style="align-content:end"><button class="danger small" data-delcat="${ci}">Видалити категорію</button></div></div>${pointsFor(c).map((v,qi)=>{let q=c.questions[qi]||["","",""];return `<div class="editor-cat" style="background:#0d1b35"><div class="qrow"><span class="pill">${v} балів</span><select data-kind="${ci}-${qi}" aria-label="Тип клітинки"><option value="question" ${q[4]?"":"selected"}>Запитання</option><option value="modifier" ${q[4]?"selected":""}>Модифікатор</option></select><input data-question="${ci}-${qi}" value="${esc(q[0])}" placeholder="${q[4]?"Текст модифікатора":"Текст питання"}"><button class="secondary small" data-expand="${ci}-${qi}">Деталі</button></div><div class="formgrid hidden" id="detail-${ci}-${qi}" ${q[4]?"style=\"display:none\"":""}><div class="field"><label>Правильна відповідь</label><input data-answer="${ci}-${qi}" value="${esc(q[1])}" placeholder="Відповідь"></div><div class="field"><label>Фото правильної відповіді</label><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-answer-upload="${ci}-${qi}"><small>Можна додати фото разом із текстом або замість тексту. До 1,5 МБ.</small>${q[3]?`<div class="tabs"><img src="${q[3]}" alt="Фото відповіді" style="max-width:130px;max-height:100px;object-fit:contain"><button class="danger small" data-answer-remove="${ci}-${qi}">Видалити фото відповіді</button></div>`:""}</div><div class="field"><label>Фото до запитання (з комп’ютера)</label><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-upload="${ci}-${qi}"><small>Рекомендовано фото до 500 КБ. Зображення зберігається в браузері.</small></div></div></div>`}).join("")}</div>`).join("");el.querySelectorAll("[data-cat]").forEach(i=>i.onchange=()=>{game.categories[+i.dataset.cat].name=i.value;persist();renderBoard()});el.querySelectorAll("[data-kind]").forEach(i=>i.onchange=()=>{const [c,q]=i.dataset.kind.split("-").map(Number);game.categories[c].questions[q]??=["","",""];game.categories[c].questions[q][4]=i.value==="modifier";persist();renderEditor()});el.querySelectorAll("[data-question]").forEach(i=>i.onchange=()=>{let [c,q]=i.dataset.question.split("-").map(Number);game.categories[c].questions[q]??=["","",""];game.categories[c].questions[q][0]=i.value;persist()});el.querySelectorAll("[data-answer]").forEach(i=>i.onchange=()=>{let [c,q]=i.dataset.answer.split("-").map(Number);game.categories[c].questions[q]??=["","",""];game.categories[c].questions[q][1]=i.value;persist()});el.querySelectorAll("[data-answer-upload]").forEach(input=>input.onchange=()=>{
+function renderEditor(){const el=$("#editor");el.innerHTML=game.categories.map((c,ci)=>`<div class="editor-cat"><div class="formgrid"><div class="field"><label>Категорія ${ci+1}</label><input data-cat="${ci}" value="${esc(c.name)}"></div><div class="field" style="align-content:end"><button class="danger small" data-delcat="${ci}">Видалити категорію</button></div></div>${pointsFor(c).map((v,qi)=>{let q=c.questions[qi]||["","",""];return `<div class="editor-cat" style="background:#0d1b35"><div class="qrow"><span class="pill">${v} балів</span><select data-kind="${ci}-${qi}" aria-label="Тип клітинки"><option value="question" ${!q[4]?"selected":""}>Запитання</option><option value="modifier" ${q[4]===true?"selected":""}>Модифікатор</option><option value="secret" ${q[4]==="secret"?"selected":""}>Питання з секретом</option></select><input data-question="${ci}-${qi}" value="${esc(q[0])}" placeholder="${q[4]===true?"Текст модифікатора":"Текст питання"}"><button class="secondary small" data-expand="${ci}-${qi}">Деталі</button></div><div class="formgrid hidden" id="detail-${ci}-${qi}" ${q[4]===true?"style=\"display:none\"":""}><div class="field"><label>Правильна відповідь</label><input data-answer="${ci}-${qi}" value="${esc(q[1])}" placeholder="Відповідь"></div><div class="field"><label>Фото правильної відповіді</label><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-answer-upload="${ci}-${qi}"><small>Можна додати фото разом із текстом або замість тексту. До 1,5 МБ.</small>${q[3]?`<div class="tabs"><img src="${q[3]}" alt="Фото відповіді" style="max-width:130px;max-height:100px;object-fit:contain"><button class="danger small" data-answer-remove="${ci}-${qi}">Видалити фото відповіді</button></div>`:""}</div><div class="field"><label>Фото до запитання (з комп’ютера)</label><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-upload="${ci}-${qi}"><small>Рекомендовано фото до 500 КБ. Зображення зберігається в браузері.</small></div></div></div>`}).join("")}</div>`).join("");el.querySelectorAll("[data-cat]").forEach(i=>i.onchange=()=>{game.categories[+i.dataset.cat].name=i.value;persist();renderBoard()});el.querySelectorAll("[data-kind]").forEach(i=>i.onchange=()=>{const [c,q]=i.dataset.kind.split("-").map(Number);game.categories[c].questions[q]??=["","",""];game.categories[c].questions[q][4]=i.value==="secret"?"secret":i.value==="modifier";persist();renderEditor()});el.querySelectorAll("[data-question]").forEach(i=>i.onchange=()=>{let [c,q]=i.dataset.question.split("-").map(Number);game.categories[c].questions[q]??=["","",""];game.categories[c].questions[q][0]=i.value;persist()});el.querySelectorAll("[data-answer]").forEach(i=>i.onchange=()=>{let [c,q]=i.dataset.answer.split("-").map(Number);game.categories[c].questions[q]??=["","",""];game.categories[c].questions[q][1]=i.value;persist()});el.querySelectorAll("[data-answer-upload]").forEach(input=>input.onchange=()=>{
  const file=input.files?.[0];if(!file)return;
  if(!["image/png","image/jpeg","image/webp","image/gif"].includes(file.type))return alert("Обери фото JPG, PNG, WEBP або GIF.");
  if(file.size>1500000)return alert("Фото завелике. Обери зображення до 1,5 МБ.");
@@ -197,7 +274,7 @@ el.querySelectorAll("[data-upload]").forEach(input=>input.onchange=async()=>{
  reader.onload=()=>{const q=game.categories[ci]?.questions[qi];if(!q)return;q[2]=reader.result;try{persist();renderEditor();alert("Фото додано до запитання!")}catch(e){alert("Не вистачає місця в пам’яті браузера. Спробуй менше фото або посилання.");}};
  reader.onerror=()=>alert("Не вдалося прочитати фото.");
  reader.readAsDataURL(file);
-});el.querySelectorAll("[data-expand]").forEach(b=>b.onclick=()=>$("#detail-"+b.dataset.expand).classList.toggle("hidden"));el.querySelectorAll("[data-delcat]").forEach(b=>b.onclick=()=>{if(game.categories.length<=1)return alert("Має залишитися хоча б одна категорія.");game.categories.splice(+b.dataset.delcat,1);game.used={};persist();renderAll()})}
+});el.querySelectorAll("[data-expand]").forEach(b=>b.onclick=()=>{const d=$("#detail-"+b.dataset.expand);d.classList.toggle("hidden");d.style.display=d.classList.contains("hidden")?"none":"grid"});el.querySelectorAll("[data-delcat]").forEach(b=>b.onclick=()=>{if(game.categories.length<=1)return alert("Має залишитися хоча б одна категорія.");game.categories.splice(+b.dataset.delcat,1);game.used={};persist();renderAll()})}
 function renderPlayerEditor(){$("#playerEditor").innerHTML=game.players.map((p,i)=>`<div class="editor-cat formgrid"><div class="field"><label>Ім'я</label><input data-pname="${i}" value="${esc(p.name)}"></div><div class="field"><label>Рахунок</label><input type="number" data-pscore="${i}" value="${p.score}"></div><div class="field" style="align-content:end"><button class="danger small" data-pdel="${i}">Видалити</button></div></div>`).join("");$("#playerEditor").querySelectorAll("[data-pname]").forEach(i=>i.onchange=()=>{game.players[+i.dataset.pname].name=i.value;persist();renderAll()});$("#playerEditor").querySelectorAll("[data-pscore]").forEach(i=>i.onchange=()=>{game.players[+i.dataset.pscore].score=Number(i.value)||0;persist();renderAll()});$("#playerEditor").querySelectorAll("[data-pdel]").forEach(b=>b.onclick=()=>{if(game.players.length<=1)return alert("Має залишитися хоча б один гравець.");game.players.splice(+b.dataset.pdel,1);persist();renderAll()})}
 function finalTopics(){return game.final.topics}
 function publishFinal(){const f=game.final;const remaining=finalTopics().filter(t=>!t.removed);const t=remaining[0];try{localStorage.setItem(SCREEN_KEY,JSON.stringify({stage:"final",finalStage:f.stage,topics:remaining.map(x=>x.name),question:["question","answer"].includes(f.stage)?{category:t?.name||"",text:t?.question||"",media:t?.media||"",answer:t?.answer||"",answerImage:t?.answerImage||"",shown:f.stage==="answer"}:null,title:game.title,round:"ФІНАЛ",players:game.players.map((p,i)=>({name:p.name,score:p.score,index:i}))}))}catch(e){alert("Завелике фото для передавання на екран гравців. Спробуй зменшити його.")}}
@@ -224,7 +301,7 @@ function renderFinalLive(){
  const back=$("#backFinalTopics");if(back)back.onclick=()=>{if(!confirm("Повернутися до вибору теми?"))return;f.stage="topics";persist();renderFinalLive();publishFinal()};
  $("#finalLive").querySelectorAll("[data-final-apply]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.finalApply),input=$("#finalLive").querySelector('[data-final-delta="'+i+'"]');const raw=input.value.trim(),n=Number(raw);if(!raw||!Number.isSafeInteger(n)||n===0)return alert("Введи цілу ненульову суму зі знаком, наприклад +1200 або -1200.");if(!confirm("Змінити рахунок "+game.players[i].name+" на "+(n>0?"+":"")+n+" балів?"))return;changeScore(i,n);renderFinalLive();publishFinal()});
 }
-function renderAll(){renderRounds();document.title=game.title+" — НАШЯК";$("#gameTitle").value=game.title;$("#values").value=game.values.join(", ");renderScores();renderBoard();renderEditor();renderPlayerEditor();renderFinal()}
+function renderAll(){renderRounds();document.title=game.title+" — СВОЯК";$("#gameTitle").value=game.title;$("#values").value=game.values.join(", ");renderScores();renderBoard();renderEditor();renderPlayerEditor();renderFinal()}
 document.querySelectorAll("[data-screen]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b));document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===b.dataset.screen));if(b.dataset.screen==="final")renderFinal()});
 $("#addRound").onclick=()=>{
  saveRoundSettings();persist();
@@ -245,7 +322,7 @@ $("#deleteRound").onclick=()=>{
 $("#roundName").onchange=()=>{game.rounds[game.activeRound].name=$("#roundName").value.trim()||"Раунд "+(game.activeRound+1);persist();renderRounds()};
 $("#addCategory").onclick=()=>{game.categories.push({name:"НОВА КАТЕГОРІЯ",questions:game.values.map(()=>["","",""])});persist();renderAll()};
 $("#addPlayer").onclick=()=>{let name=$("#newPlayer").value.trim();if(!name)return;game.players.push({name,score:0});$("#newPlayer").value="";persist();renderAll()};
-$("#saveGame").onclick=()=>{game.title=$("#gameTitle").value||"НАШЯК";let vals=parsePoints($("#values").value);if(!vals.length)return alert("Вкажи хоча б одне значення балів.");game.values=vals;game.rounds[game.activeRound].values=vals;game.categories.forEach(c=>{delete c.values;while(c.questions.length<vals.length)c.questions.push(["","",""])});persist();renderAll();alert("Гру збережено на цьому пристрої!")};
+$("#saveGame").onclick=()=>{game.title=$("#gameTitle").value||"СВОЯК";let vals=parsePoints($("#values").value);if(!vals.length)return alert("Вкажи хоча б одне значення балів.");game.values=vals;game.rounds[game.activeRound].values=vals;game.categories.forEach(c=>{delete c.values;while(c.questions.length<vals.length)c.questions.push(["","",""])});persist();renderAll();alert("Гру збережено на цьому пристрої!")};
 $("#exportGame").onclick=()=>{syncRound();const blob=new Blob([JSON.stringify(game,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="nashyак-game.json";a.click();URL.revokeObjectURL(a.href)};
 $("#importGame").onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());game=normalizeGame(data);persist();renderAll();alert("Гру імпортовано!")}catch(err){alert("Не вдалося прочитати файл гри.")}e.target.value=""};
 $("#resetUsed").onclick=()=>{game.used={};persist();renderBoard();publishAudience("board")};
@@ -270,5 +347,5 @@ function publishAwards(){const players=game.players.map((p,i)=>({name:p.name,sco
 $("#showWinners").onclick=()=>{publishAwards()};
 renderAll();publishAudience("board");
 </script>
-<script type="module" src="./online-host.js?v=20261102-4"></script></body>
+<script type="module" src="./online-host.js?v=20261209-release2"></script></body>
 </html>

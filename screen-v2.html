@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>НАШЯК — екран гравців</title>
+<title>СВОЯК — екран гравців</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#223d76,#0b1226 65%);color:#fff;font-family:system-ui,Arial,sans-serif;min-height:100vh}
 header{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid #40547c;gap:20px}
@@ -23,11 +23,90 @@ main{padding:25px 4vw 40px;max-width:1800px;margin:auto}
 #responding{font-size:clamp(18px,2vw,30px);color:#e7d294}
 .media{display:block;max-height:55vh;max-width:85vw;width:auto;height:auto;object-fit:contain;border-radius:14px;margin:16px auto 0}
 #notice{text-align:center;color:#bdcbea}#finalTopicsScreen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:28px auto;max-width:1300px}.final-topic{background:#0a102d;border:2px solid #294e9a;border-radius:12px;padding:32px 14px;text-align:center;font-weight:900;font-size:clamp(22px,2.8vw,40px);overflow-wrap:anywhere}
-#awards{display:none;position:relative;min-height:65vh;text-align:center;overflow:hidden;padding:25px 12px 60px}#awards h1{font-size:clamp(32px,5vw,72px);color:#f4c44e;margin:10px 0 8px}.award-sub{color:#c2d0ee;font-size:clamp(17px,2vw,28px)}#awardList{max-width:950px;margin:25px auto;display:flex;flex-direction:column;gap:12px}.award-entry{display:flex;justify-content:space-between;align-items:center;gap:15px;background:#182c55;border:1px solid #45639b;border-radius:18px;padding:16px 25px;font-size:clamp(20px,2.5vw,36px);font-weight:800;opacity:0;transform:translateY(28px) scale(.96);animation:awardReveal .65s ease forwards;animation-delay:var(--delay)}.award-entry.winner{border:3px solid #f4c44e;background:linear-gradient(110deg,#49391b,#223e70,#49391b);color:#ffe28b;box-shadow:0 0 25px #f4c44e55}.rank{color:#f4c44e;margin-right:14px}#awardGreeting{opacity:0;transform:scale(.75);animation:awardWinner 1s cubic-bezier(.2,1.4,.3,1) forwards;animation-delay:var(--winner-delay);font-size:clamp(25px,4vw,56px);font-weight:1000;color:#f4c44e;margin:30px auto 10px}#awardGreeting small{display:block;font-size:clamp(16px,2vw,25px);color:#fff;margin-top:8px}.confetti{position:absolute;top:-20px;width:9px;height:16px;background:var(--c);left:var(--x);opacity:0;animation:confettiFall 3.3s linear forwards;animation-delay:var(--d);pointer-events:none}@keyframes awardReveal{to{opacity:1;transform:translateY(0) scale(1)}}@keyframes awardWinner{to{opacity:1;transform:scale(1)}}@keyframes confettiFall{0%{opacity:0;transform:translateY(-20px) rotate(0)}10%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(85vh) rotate(740deg)}}@media(prefers-reduced-motion:reduce){.award-entry,#awardGreeting{animation-duration:.01ms!important;animation-delay:0ms!important}.confetti{display:none}}</style></head><body>
-<header><div class="brand">НАШ<b>ЯК</b> <span id="round"></span></div><button id="fullscreen">На весь екран ⛶</button></header>
-<main><div id="scores"></div><div id="board"></div><div id="finalTopicsScreen" style="display:none"></div><div id="question"><div id="category"></div><div id="qtext"></div><div id="media"></div><div id="responding"></div><div id="answer"></div></div><div id="notice"></div><section id="awards"><div class="award-sub">НАШЯК · РЕЗУЛЬТАТИ ГРИ</div><h1>🏆 ПІДСУМКИ</h1><div id="awardList"></div><div id="awardGreeting"></div><div id="awardConfetti"></div></section></main>
+#awards{display:none;position:relative;min-height:65vh;text-align:center;overflow:hidden;padding:25px 12px 60px}#awards h1{font-size:clamp(32px,5vw,72px);color:#f4c44e;margin:10px 0 8px}.award-sub{color:#c2d0ee;font-size:clamp(17px,2vw,28px)}#awardList{max-width:950px;margin:25px auto;display:flex;flex-direction:column;gap:12px}.award-entry{display:flex;justify-content:space-between;align-items:center;gap:15px;background:#182c55;border:1px solid #45639b;border-radius:18px;padding:16px 25px;font-size:clamp(20px,2.5vw,36px);font-weight:800;opacity:0;transform:translateY(28px) scale(.96);animation:awardReveal .65s ease forwards;animation-delay:var(--delay)}.award-entry.winner{border:3px solid #f4c44e;background:linear-gradient(110deg,#49391b,#223e70,#49391b);color:#ffe28b;box-shadow:0 0 25px #f4c44e55}.rank{color:#f4c44e;margin-right:14px}#awardGreeting{opacity:0;transform:scale(.75);animation:awardWinner 1s cubic-bezier(.2,1.4,.3,1) forwards;animation-delay:var(--winner-delay);font-size:clamp(25px,4vw,56px);font-weight:1000;color:#f4c44e;margin:30px auto 10px}#awardGreeting small{display:block;font-size:clamp(16px,2vw,25px);color:#fff;margin-top:8px}.confetti{position:absolute;top:-20px;width:9px;height:16px;background:var(--c);left:var(--x);opacity:0;animation:confettiFall 3.3s linear forwards;animation-delay:var(--d);pointer-events:none}@keyframes awardReveal{to{opacity:1;transform:translateY(0) scale(1)}}@keyframes awardWinner{to{opacity:1;transform:scale(1)}}@keyframes confettiFall{0%{opacity:0;transform:translateY(-20px) rotate(0)}10%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(85vh) rotate(740deg)}}@media(prefers-reduced-motion:reduce){.award-entry,#awardGreeting{animation-duration:.01ms!important;animation-delay:0ms!important}.confetti{display:none}}
+/* СВОЯК — TV quiz visual skin v1: colors, typography, backgrounds only */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap");
+body{font-family:"Manrope",system-ui,sans-serif;background:radial-gradient(ellipse at 100% 18%,#352077 0%,transparent 39%),radial-gradient(ellipse at 0% 80%,#1b3287 0%,transparent 45%),#080d25}header{background:#0c1030a8;border-bottom-color:#6b56aa66}.brand{font-family:"Unbounded",sans-serif;font-weight:800;color:#fff;text-shadow:0 0 20px #8c57ff66}.brand b,.gold{color:#d7a8ff}button{background:linear-gradient(135deg,#a16af4,#6d4be2);color:#fff;font-family:"Manrope",sans-serif;box-shadow:0 0 18px #8254e63d}.player{background:linear-gradient(145deg,#1c1e4d,#151b43);border-color:#6455b2;box-shadow:0 0 16px #8458e92b}.player b{color:#fff}.board{background:#261a5c;border-color:#6f52c6}.quiz-table th{background:#101535;color:#fff;font-family:"Unbounded",sans-serif;font-weight:700}.quiz-table td{background:linear-gradient(155deg,#4936a6,#252f86);color:#fff;box-shadow:inset 0 0 24px #8a5df32c}.quiz-table td.used{background:#131a3a;color:#707da5}#category{color:#c99aff;font-family:"Unbounded",sans-serif}#qtext{color:#fff;font-family:"Unbounded",sans-serif;font-weight:700;text-shadow:0 0 28px #6e4cba38}#answer{color:#80e9d4}#responding{color:#d9c5ff}#notice{color:#c5c8ed}.final-topic{background:linear-gradient(135deg,#211d53,#111839);border-color:#7455c6;color:#fff;box-shadow:0 0 18px #8d5ef02a}#awards h1,#awardGreeting,.rank{color:#d9adff}#awardGreeting{font-family:"Unbounded",sans-serif}.award-sub{color:#d1c9ee}.award-entry{background:#1a1e4b;border-color:#6353a6}.award-entry.winner{border-color:#b78aff;background:linear-gradient(110deg,#35216a,#26347a,#35216a);color:#fff;box-shadow:0 0 25px #a36bff77}
+/* Reference artwork refinement: retain original projector elements */
+body{isolation:isolate}body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;width:88vw;height:35vh;border-radius:48% 52% 0 0 / 90% 100% 0 0;filter:drop-shadow(0 0 26px #7748f355)}body::before{left:-24vw;bottom:-13vh;transform:rotate(13deg);background:linear-gradient(125deg,#193c9e 3%,#6533cb 54%,#a347ed 85%,transparent 100%);opacity:.68}body::after{right:-30vw;bottom:-16vh;transform:rotate(-16deg);background:linear-gradient(110deg,transparent,#173db4 35%,#7940d8 76%,#a948ec);opacity:.68}
+body{background:radial-gradient(ellipse at 92% 17%,#302079 0%,transparent 42%),radial-gradient(ellipse at 5% 88%,#172e82 0%,transparent 42%),#080c25}body::before{bottom:17vh;left:-35vw;width:105vw;height:25vh;transform:rotate(8deg);opacity:.7}body::after{bottom:17vh;right:-38vw;width:108vw;height:24vh;transform:rotate(-8deg);opacity:.78}header{background:#0a0e2d91;border-bottom-color:#6557a244}.brand{font-style:italic;letter-spacing:-.055em;transform:skew(-5deg);text-shadow:0 3px 0 #3a277b,0 0 18px #b06bff55}.brand b{color:#fff}.player{background:linear-gradient(160deg,#171d48ef,#111633ee);border:2px solid #54469e;border-radius:18px;box-shadow:0 0 14px #5e46dc28}.player:first-child{border-color:#8a6aff;box-shadow:0 0 17px #825cf16b}.player b{color:#fff;text-shadow:0 0 12px #9471f36b}.board{background:#171342}.quiz-table th{background:#101532f5}.quiz-table td{background:linear-gradient(155deg,#4535a4,#252c7a)}#question{position:relative}#category{color:#d6b0ff}#qtext{text-shadow:0 3px 24px #100e42a8}#responding{color:#e1d4ff}.final-topic{border-radius:16px;box-shadow:0 0 20px #734bf12b}.award-entry.winner{box-shadow:0 0 30px #9668ff88}
+
+/* TV SHOW V2 — broadcast projector, question takes center stage */
+body{background:radial-gradient(ellipse at 50% 36%,#24206a 0%,transparent 52%),radial-gradient(ellipse at 98% 55%,#302079 0%,transparent 44%),#080c25}
+header{position:relative;justify-content:center;min-height:88px;background:#0c103081;border-bottom:1px solid #53458a66}
+header .brand{font-family:"Unbounded",sans-serif;font-style:italic;font-size:clamp(22px,3vw,39px);text-align:center;letter-spacing:-.065em}
+header #round{font-family:"Manrope",sans-serif;font-style:normal;font-weight:600;font-size:clamp(12px,1.2vw,17px);letter-spacing:0;color:#c6baf0;margin-left:14px}
+header #fullscreen{position:absolute;right:24px;top:22px;background:#222454;border:1px solid #6255a5;color:#eae5ff;box-shadow:none}
+main{display:flex;flex-direction:column;max-width:1800px;min-height:calc(100vh - 88px);padding:22px 4vw 32px}
+#board{order:1;border-radius:16px;overflow:hidden;border:1px solid #6554ad;box-shadow:0 0 30px #6e4bd62e}
+#finalTopicsScreen{order:1}
+#question{order:1;min-height:calc(65vh - 50px);gap:32px;position:relative;padding:35px 20px}
+#category{font-size:clamp(17px,2vw,28px);border:1px solid #6554ac;background:#181b49;border-radius:999px;padding:12px 25px;color:#d8b6ff}
+#qtext{font-family:"Unbounded",sans-serif;font-size:clamp(30px,4.5vw,70px);font-weight:700;line-height:1.3;max-width:1250px;color:#fff;text-shadow:0 0 34px #ad79ff33}
+#scores{order:2;margin:25px 0 10px;gap:16px}
+#scores .player{flex:1 1 130px;max-width:290px;background:linear-gradient(150deg,#1c1c4b,#101532);border:2px solid #5e4eaa;border-radius:22px;padding:15px 22px;box-shadow:0 0 19px #7852de24}
+#scores .player:first-child{border-color:#9169ff;box-shadow:0 0 22px #8057f077}
+#scores .player b{font-family:"Unbounded",sans-serif;font-size:clamp(22px,2.5vw,35px);color:#fff}
+#notice{order:3}
+#awards{order:1}
+.quiz-table{border-spacing:4px}
+.quiz-table th{background:#111633;font-family:"Unbounded",sans-serif;font-size:clamp(15px,2vw,31px)}
+.quiz-table td{background:linear-gradient(150deg,#4535a2,#242e84);font-family:"Unbounded",sans-serif}
+.quiz-table td.used{background:#151a39}
+@media(max-width:700px){header #fullscreen{position:static;margin-left:12px}header{justify-content:space-between;padding:12px}#question{padding:25px 4px}#qtext{font-size:clamp(25px,6vw,44px)}}
+
+/* Reference typography pass */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Russo+One&display=swap");
+body,button{font-family:"Oswald","Arial Narrow",sans-serif}header .brand{font-family:"Russo One",Impact,sans-serif!important;font-weight:900!important;font-style:italic!important;letter-spacing:-.07em!important;transform:skew(-7deg);filter:drop-shadow(2px 3px 0 #08081e)}header .brand b{color:#fff}header .brand::after{content:"";display:block;width:62%;height:4px;margin:0 auto;background:linear-gradient(90deg,transparent,#bb63fa,#5e66ff,transparent);transform:skew(-25deg);box-shadow:0 0 12px #9c54fa77}#qtext,.quiz-table th,.quiz-table td,#scores .player b,#category,#awards h1,#awardGreeting{font-family:"Oswald",sans-serif!important;font-weight:700!important;letter-spacing:.02em}#qtext{font-size:clamp(42px,6vw,94px);line-height:1.16;max-width:1400px}#category{font-size:clamp(21px,2.2vw,34px)}#scores .player{min-width:140px}#scores .player b{font-size:clamp(28px,3.1vw,45px)}.quiz-table th{font-size:clamp(21px,2.6vw,40px)}.quiz-table td{font-size:clamp(28px,3.6vw,54px)}
+
+/* СВОЯК — reference-matched flat heavy logo */
+.brand{font-family:"Russo One","Arial Black",Impact,sans-serif!important;font-style:normal!important;font-weight:900!important;font-stretch:normal!important;letter-spacing:-.065em!important;transform:none!important;text-transform:uppercase!important;color:#fff!important;text-shadow:0 2px 0 #070817,0 0 12px #ffffff18!important;filter:none!important}.brand::after{content:none!important;display:none!important}.brand span,.brand b{color:#fff!important}header .brand{font-style:normal!important;transform:none!important}header .brand::after{content:none!important;display:none!important}
+
+/* AA Duke Fill: user-provided licensed font */
+@font-face{font-family:"AA Duke Fill";src:url("./fonts/AA-Duke-UA%20(1).woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+body,button,input,textarea,select,h1,h2,h3,.tag,.hint,.status,.label,.name,.score,.scorecard,.player,.category,.tile,#qtext,#category,#answer,#notice,.quiz-table th,.quiz-table td,.choice,.tab,.pill,.field label{font-family:"AA Duke Fill","Oswald","Arial Narrow",sans-serif!important}
+.brand,header .brand{font-family:"Russo One","Arial Black",Impact,sans-serif!important}
+
+/* СВОЯК — supplied wordmark and show-like purple interface */
+.brand{display:flex!important;align-items:center!important;gap:14px!important;transform:none!important;filter:none!important;text-shadow:none!important;letter-spacing:normal!important}
+.brand img{display:block;width:clamp(100px,11vw,190px);height:auto;aspect-ratio:1827/320;object-fit:contain;flex-shrink:0}
+.brand::after{display:none!important;content:none!important}
+.brand #round{font-family:"AA Duke Fill",sans-serif!important;font-size:clamp(13px,1.4vw,22px);letter-spacing:.01em;color:#d8c7ff!important}
+.login-brand img{display:block;width:min(85%,320px);height:auto;margin:0 auto 14px}
+body{background-color:#120a32!important;background-image:radial-gradient(ellipse at 10% 0%,#5b179c60,transparent 48%),radial-gradient(ellipse at 95% 70%,#5923ae55,transparent 55%),linear-gradient(135deg,#120824,#211052 60%,#110a30)!important}
+button,.tile,.tabs button{transition:background-color .16s ease,box-shadow .16s ease,transform .16s ease}
+button:focus-visible{outline:2px solid #d3a6ff;outline-offset:3px}
+@media(max-width:700px){.brand img{width:clamp(105px,32vw,175px)}.brand{gap:8px!important}}
+
+/* Audience screen large-type pass */
+body{font-size:clamp(24px,1.8vw,34px)!important;line-height:1.3}
+button{font-size:clamp(22px,1.6vw,30px)!important}
+.quiz-table th{font-size:clamp(34px,3.3vw,62px)!important;line-height:1.1}
+.quiz-table td{font-size:clamp(40px,3.8vw,72px)!important;line-height:1.1}
+.player{font-size:clamp(24px,1.7vw,34px)!important}
+.player b{font-size:clamp(34px,3vw,58px)!important}
+#category{font-size:clamp(38px,3.5vw,64px)!important}
+#qtext{font-size:clamp(48px,5.5vw,94px)!important;line-height:1.14}
+#answer{font-size:clamp(46px,5vw,88px)!important;line-height:1.15}
+#responding,#notice,.award-sub{font-size:clamp(28px,2.5vw,46px)!important}
+.final-topic{font-size:clamp(32px,3vw,56px)!important}
+@media(max-width:700px){.quiz-table th{font-size:32px!important}.quiz-table td{font-size:38px!important}#qtext{font-size:clamp(36px,8vw,58px)!important}}
+
+/* Online show presentation */
+#showIntro{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;flex-direction:column;gap:clamp(16px,3vh,34px);padding:5vw;text-align:center;background:radial-gradient(ellipse at center,#30216d 0%,#141438 60%,#080c25 100%)}
+#showIntro.visible{display:flex}
+#showIntro img{width:min(72vw,850px);height:auto;filter:drop-shadow(0 0 36px #a06aff55)}
+#showIntro .showRound{font-size:clamp(70px,11vw,190px);line-height:1.1;color:#fff;text-shadow:0 0 55px #a66aff;font-weight:900}
+#showIntro .showSubtitle{font-size:clamp(23px,3vw,50px);color:#c5b4ff}
+#showIntro .showNames{font-size:clamp(19px,2.2vw,35px);color:#fff;max-width:85vw;line-height:1.5}
+</style></head><body>
+<header><div class="brand"><img src="./assets/svoyak-logo.svg" alt="СВОЯК"> <span id="round"></span></div><button id="fullscreen">На весь екран ⛶</button></header>
+<main><div id="scores"></div><div id="board"></div><div id="finalTopicsScreen" style="display:none"></div><div id="question"><div id="category"></div><div id="qtext"></div><div id="media"></div><div id="responding"></div><div id="answer"></div></div><div id="notice"></div><section id="awards"><div class="award-sub">СВОЯК · РЕЗУЛЬТАТИ ГРИ</div><h1>🏆 ПІДСУМКИ</h1><div id="awardList"></div><div id="awardGreeting"></div><div id="awardConfetti"></div></section></main>
+<div id="showIntro" aria-live="polite"><img id="showLogo" src="./assets/svoyak-logo.svg" alt="СВОЯК"><div id="showRound" class="showRound" hidden></div><div id="showSubtitle" class="showSubtitle"></div><div id="showNames" class="showNames"></div></div>
 <script>
-const KEY="nashyak-preview-audience-v1", $=s=>document.querySelector(s);
+const SHOW_KEY="nashyak-live-v2-show-stage-v1";
+function renderShow(data){let show;try{show=JSON.parse(localStorage.getItem(SHOW_KEY)||"null")}catch{}const stage=show?.stage;const visible=stage==="lobby"||stage==="round_intro";$("#showIntro").classList.toggle("visible",visible);if(!visible)return;$("#showLogo").hidden=stage==="round_intro";$("#showRound").hidden=stage!=="round_intro";$("#showRound").textContent=show?.round||"Раунд 1";$("#showSubtitle").textContent=stage==="lobby"?"ОЧІКУЄМО НА ГРАВЦІВ":"ПРИГОТУЙТЕСЬ ДО ГРИ";const ready=show?.ready||[];$("#showNames").textContent=stage==="lobby"?(ready.length?"Приєдналися ("+ready.length+" із "+(show.total||ready.length)+"): "+ready.join(" · "):"Очікуємо підключення гравців…"):"";}
+const KEY="nashyak-live-v2-audience-v1", $=s=>document.querySelector(s);
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function mediaHTML(url){if(!url)return "";if(/^data:image\/(png|jpeg|webp|gif);base64,/i.test(url))return '<img class="media" src="'+url+'" alt="Фото до запитання">';if(!/^https?:\/\//i.test(url))return "";const safe=esc(url);if(/\.(png|jpe?g|gif|webp)(\?|$)/i.test(url))return '<img class="media" src="'+safe+'">';if(/\.(mp4|webm)(\?|$)/i.test(url))return '<video class="media" autoplay controls src="'+safe+'"></video>';if(/\.(mp3|wav|ogg)(\?|$)/i.test(url))return '<audio controls src="'+safe+'"></audio>';return '<a href="'+safe+'" target="_blank" rel="noopener" style="color:#f4c44e">Відкрити матеріал</a>'}
 let lastAwardsId=null;
@@ -44,7 +123,7 @@ function renderAwards(data){
  const colors=["#f4c44e","#ffffff","#71b9ff","#ff759f","#85edc3"];
  $("#awardConfetti").innerHTML=Array.from({length:65},(_,i)=>'<i class="confetti" style="--x:'+((i*73.7)%100)+'%;--c:'+colors[i%colors.length]+';--d:'+(finish+(i%12)*.11)+'s"></i>').join("");
 }
-function render(){let data;try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!data){$("#notice").textContent="Відкрий гру в панелі ведучої, щоб розпочати.";return}
+function render(){let data;try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}renderShow(data);if(!data){$("#notice").textContent="Відкрий гру в панелі ведучої, щоб розпочати.";return}
 $("#round").textContent="· "+(data.round||"");
  if(data.stage==="awards"){$("#scores").style.display="none";$("#board").style.display="none";$("#question").style.display="none";$("#finalTopicsScreen").style.display="none";$("#notice").style.display="none";$("#awards").style.display="block";renderAwards(data);return;}
  lastAwardsId=null;$("#awards").style.display="none";$("#scores").style.display="flex";$("#notice").style.display="block";
@@ -68,12 +147,12 @@ if(data.stage==="final"){
 $("#finalTopicsScreen").style.display="none";
 if(data.stage==="question"&&q){
  $("#board").style.display="none";$("#question").style.display="flex";$("#notice").textContent="";
- $("#category").textContent=q.modifier?"МОДИФІКАТОР":q.category+" · "+q.points+" балів";
- $("#qtext").textContent=q.text;
+ $("#category").textContent=q.secret?"ПИТАННЯ З СЕКРЕТОМ":q.modifier?"МОДИФІКАТОР":q.category+" · "+q.points+" балів";
+ $("#qtext").textContent=q.secret&&!q.secretOpened?"ПИТАННЯ З СЕКРЕТОМ · Віддайте це питання іншому гравцю":q.modifier&&!q.modifierRevealed?"МОДИФІКАТОР":q.text;
  $("#answer").innerHTML='<div style="font-size:clamp(22px,3vw,42px);font-weight:900;margin-bottom:16px">Відповідь:</div>'+(q.answer?'<div>'+esc(q.answer)+'</div>':'')+(q.answerImage&&/^data:image\/(png|jpeg|webp|gif);base64,/i.test(q.answerImage)?'<img src="'+q.answerImage+'" alt="Фото правильної відповіді" style="display:block;max-width:85vw;max-height:55vh;object-fit:contain;margin:16px auto 0;border-radius:14px">':'');
- $("#answer").style.display=!q.modifier&&q.shown?"block":"none";$("#qtext").style.display=q.modifier||!q.shown?"block":"none";
- $("#media").innerHTML=q.modifier||q.shown?"":mediaHTML(q.media);
- $("#responding").textContent=q.modifier||q.shown?"":data.responding?"Відповідає: "+data.responding:"";
+ $("#answer").style.display=(q.secret||!q.modifier)&&q.shown?"block":"none";$("#qtext").style.display=q.modifier||!q.shown?"block":"none";
+ $("#media").innerHTML=q.modifier||q.shown||(q.secret&&!q.secretOpened)?"":mediaHTML(q.media);
+ $("#responding").textContent=q.secret?(q.secretOpened?"Відповідає: "+(q.secretRecipient||"обраний гравець"):"Очікуємо вибору отримувача"):q.modifier?(data.responding?"Модифікатор отримує: "+data.responding:"Перший натисне — забирає модифікатор"):q.shown?"":data.responding?"Відповідає: "+data.responding:"";
  }else{
  $("#board").style.display="block";$("#question").style.display="none";$("#notice").textContent="";
  const cats=data.categories||[];
@@ -81,7 +160,7 @@ if(data.stage==="question"&&q){
  $("#board").innerHTML='<table class="quiz-table"><colgroup><col style="width:40%">'+Array.from({length:count},()=>'<col style="width:'+60/count+'%">').join('')+'</colgroup><tbody>'+
  cats.map(c=>'<tr><th scope="row">'+esc(c.name)+'</th>'+Array.from({length:count},(_,i)=>{const t=(c.tiles||[])[i];return '<td class="'+(t?.used?'used':'')+'">'+(t?(t.used?'':esc(t.value)):'')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>';
  }}
-window.addEventListener("storage",e=>{if(e.key===KEY)render()});
+window.addEventListener("storage",e=>{if(e.key===KEY||e.key===SHOW_KEY)render()});
 $("#fullscreen").onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
 render();
 </script></body></html>
